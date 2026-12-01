@@ -182,6 +182,8 @@ pipeline/graph.py      LangGraph StateGraph with the guardrail
 llm/explain.py         optional Claude note + LLM-only benchmark chooser
 benchmarks/run_eval.py reproducible 20-case benchmark
 tests/                 pytest suite
+scripts/keep_awake.py  + .github/workflows/keep-awake.yml: opens the public demo every
+                       6h so Streamlit Community Cloud doesn't put it to sleep
 ```
 
 ## Disclaimer
