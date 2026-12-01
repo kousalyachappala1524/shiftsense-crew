@@ -33,6 +33,7 @@ st.markdown("""
   .badge {display:inline-block; padding:2px 10px; border:1px solid #E5E7EB; border-radius:999px; font-size:.78rem;
           color:#4B5563; margin:0 6px 6px 0; background:#fff;}
   .note {color:#4B5563; font-size:.85rem;}
+  @media (max-width: 1180px) { [data-testid="stMetricValue"] {font-size: 1.25rem;} }
   @media (max-width: 640px) {
     [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"]) {
       flex-direction: row !important; flex-wrap: wrap !important; gap: .6rem !important;}
