@@ -71,6 +71,7 @@ def timeline(roster, crews, start: datetime, end: datetime, key: str, highlight:
         return
     df = pd.DataFrame(rows)
     fig = px.timeline(df, x_start="start", x_end="end", y="crew", color="kind", hover_data=["label", "route"],
+                      category_orders={"crew": sorted(crews), "kind": ["Flight duty", "Standby (reserve)", "Recovery duty"]},
                       color_discrete_map={"Flight duty": "#1D4ED8", "Standby (reserve)": "#9CA3AF",
                                           "Recovery duty": "#059669"})
     day = local(start).date()
@@ -78,7 +79,7 @@ def timeline(roster, crews, start: datetime, end: datetime, key: str, highlight:
         fig.add_vrect(x0=datetime.combine(day, time(0)), x1=datetime.combine(day, time(6)), fillcolor="#111827",
                       opacity=0.07, line_width=0)
         day += timedelta(days=1)
-    fig.update_yaxes(autorange="reversed", title=None)
+    fig.update_yaxes(title=None)
     fig.update_layout(height=height or max(220, 34 * df["crew"].nunique() + 90), margin=dict(l=0, r=0, t=10, b=0),
                       legend=dict(orientation="h", y=1.08, title=None), xaxis_title=None)
     st.plotly_chart(fig, width="stretch", key=f"tl-{key}")
