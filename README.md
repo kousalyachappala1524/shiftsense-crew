@@ -6,6 +6,10 @@ When fog at Delhi pushes a crew past midnight, ShiftSense finds which DGCA rule 
 
 **Live demo:** https://shiftsense-crew.streamlit.app/?mode=india (synthetic data, no login)
 
+[![34-second demo: fog at Delhi, the DGCA guardrail blocks the 3rd night landing, LangGraph recovers with a reserve call-out](docs/demo-thumbnail.jpg)](docs/shiftsense-crew-demo.mp4)
+
+*34-second demo (MP4, silent with captions): fog at DEL → deterministic validation flags the 3rd night landing (para 6.1.4) → 5 options re-validated → reserve call-out → zero-violation roster.*
+
 - **Rules engine, not prompts.** `rules/fdtl.py` does every time calculation on timezone-aware datetimes. It encodes DGCA CAR Section 7 Series J Part III (Rev 1, 8 Jan 2024), and every violation cites its paragraph.
 - **LangGraph guardrail.** Agents propose; the guardrail node is the only place a roster can be approved, and only with zero hard violations.
 - **Measured.** 64 pytest tests, plus a reproducible 20-case benchmark against an unguarded scheduler.
