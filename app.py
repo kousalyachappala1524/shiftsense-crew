@@ -90,8 +90,8 @@ def violations_table(vs):
     if not vs:
         st.success("No hard violations.")
         return
-    st.dataframe(pd.DataFrame([{"rule": v.rule, "what": v.title, "crew": v.crew_id, "duty": v.duty_id,
-                                "actual": v.actual, "limit": v.limit, "source": v.reference} for v in vs]),
+    st.dataframe(pd.DataFrame([{"rule": v.rule, "actual": v.actual, "limit": v.limit, "what": v.title,
+                                "crew": v.crew_id, "duty": v.duty_id, "source": v.reference} for v in vs]),
                  hide_index=True, width="stretch")
 
 
