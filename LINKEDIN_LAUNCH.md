@@ -10,10 +10,10 @@ Every number below comes from `python -m benchmarks.run_eval` (20 cases, case se
 ## Before you post
 
 - Leave a week after your ShiftSense UK-mode post (1 Dec). Good slot: **Tue 8 Dec or Wed 9 Dec, 8:30–10:00 IST.**
-- Attach 3 screenshots, in this order:
-  1. The Disruption simulator after "Dense fog at DEL" (the "What the delay broke" table plus the options table).
-  2. The "Why it beat the alternatives" trace.
-  3. The Benchmark tab.
+- Attach 3 screenshots, in this order. They're saved in `Downloads\KOUSALYAAA\LinkedIn post - ShiftSense Crew\`, each with alt text to paste:
+  1. `1-what-the-delay-broke.jpg`. Alt text: "ShiftSense Crew after fog at Delhi: the delayed duty breaks DGCA rules 6.1.4 (3 landings in a night duty, limit 2) and 6.1 (10h15m duty, limit 10h). Five recovery options are scored, and a reserve call-out is chosen."
+  2. `2-crews-before-after.jpg`. Alt text: "Timeline of the two crews before and after recovery: the delayed duty is shortened, and a reserve on standby flies the last sector. Shaded bands mark the 00:00-06:00 night-duty window."
+  3. `3-benchmark.jpg`. Alt text: "Benchmark on 20 synthetic disruption cases: the unguarded scheduler publishes an illegal roster 65% of the time, ShiftSense 0%; mean decision time 1.3 ms vs 576 ms."
 - Put no links in the post itself; they go in the first comment.
 
 ---
