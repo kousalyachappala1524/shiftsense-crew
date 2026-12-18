@@ -13,7 +13,7 @@
     "rulebook": "DGCA Civil Aviation Requirement Section 7 Series J Part III, Rev 1 dated 8 Jan 2024"
   },
   "results": {
-    "Unguarded heuristic (no validator)": {
+    "Rule-of-thumb scheduler (no validator)": {
       "constraint_violation_rate_pct": 65.0,
       "mean_recovery_latency_ms": 1.3,
       "reserve_utilization_pct": 11.2,

@@ -147,7 +147,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     rosters, cases = build_cases(args.cases, args.seed)
-    systems = {"Unguarded heuristic (no validator)": unguarded,
+    systems = {"Rule-of-thumb scheduler (no validator)": unguarded,
                "ShiftSense (DGCA guardrail + LangGraph recovery)": guarded}
     if args.llm:
         from llm.explain import get_api_key

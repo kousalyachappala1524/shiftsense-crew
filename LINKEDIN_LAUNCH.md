@@ -63,19 +63,19 @@ Portfolio: https://kousalya-chappala.netlify.app
 Each note gives the problem modelled, the benchmark number and the live link, in 300 characters or fewer, so it also fits a connection-request note. Replace `[Name]` and send each one yourself.
 
 **A. Aviation / crew-ops tech** (299 chars)
-> Hi [Name], I modelled India's DGCA pilot duty rules (CAR 7-J-III) as a LangGraph pipeline where a deterministic validator is the only node that can approve a roster. On 20 synthetic fog/ATC disruptions it published 0% illegal rosters vs 65% unguarded. Demo: shiftsense-crew.streamlit.app/?mode=india
+> Hi [Name], I modelled India's DGCA pilot duty rules (CAR 7-J-III) as a LangGraph pipeline where a deterministic validator is the only node that can approve a roster. On 20 synthetic fog/ATC disruptions it published 0% illegal rosters vs 65% for a rule-of-thumb scheduler. Demo: shiftsense-crew.streamlit.app/?mode=india
 
 **B. Logistics / supply-chain optimisation** (285)
-> Hi [Name], I built disruption recovery where LangGraph agents propose fixes to a delayed airline crew plan but hard-constraint validation (DGCA duty limits) decides what ships. 20 synthetic disruptions: 0% rule breaches vs 65% unguarded. Demo: shiftsense-crew.streamlit.app/?mode=india
+> Hi [Name], I built disruption recovery where a LangGraph pipeline proposes fixes to a delayed airline crew plan but hard-constraint validation (DGCA duty limits) decides what ships. 20 synthetic disruptions: 0% rule breaches vs 65% for a rule-of-thumb scheduler. Demo: shiftsense-crew.streamlit.app/?mode=india
 
 **C. Applied AI / agentic platforms** (282)
-> Hi [Name], I tested a LangGraph pattern where agents can propose anything but only a deterministic guardrail node can approve, on DGCA crew duty rules. 20 synthetic disruptions: 0% illegal outputs vs 65% unguarded, ~0.6s per decision. Demo: shiftsense-crew.streamlit.app/?mode=india
+> Hi [Name], I tested a LangGraph pattern where the recovery step can propose anything but only a deterministic guardrail node can approve, on DGCA crew duty rules. 20 synthetic disruptions: 0% illegal outputs vs 65% for a rule-of-thumb scheduler, ~0.6s per decision. Demo: shiftsense-crew.streamlit.app/?mode=india
 
 **D. Workforce / healthcare rostering** (276)
-> Hi [Name], I come from workforce planning (UK retail rostering) and modelled airline crew duty rules as hard constraints, with LangGraph agents handling disruption recovery. 20 synthetic cases: 0% rule breaches vs 65% unguarded. Demo: shiftsense-crew.streamlit.app/?mode=india
+> Hi [Name], I come from workforce planning (UK retail rostering) and modelled airline crew duty rules as hard constraints, with a LangGraph pipeline handling disruption recovery. 20 synthetic cases: 0% rule breaches vs 65% for a rule-of-thumb scheduler. Demo: shiftsense-crew.streamlit.app/?mode=india
 
 **E. Founders / CTOs** (290)
-> Hi [Name], India's revised DGCA duty rules (2 night landings, 48h weekly rest) tightened crew recovery, so I built a LangGraph + deterministic-validator demo that only publishes legal rosters. 20 synthetic disruptions: 0% breaches vs 65% unguarded. shiftsense-crew.streamlit.app/?mode=india
+> Hi [Name], India's revised DGCA duty rules (2 night landings, 48h weekly rest) tightened crew recovery, so I built a LangGraph + deterministic-validator demo that only publishes legal rosters. 20 synthetic disruptions: 0% breaches vs 65% for a rule-of-thumb scheduler. shiftsense-crew.streamlit.app/?mode=india
 
 ---
 

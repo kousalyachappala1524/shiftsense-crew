@@ -106,7 +106,7 @@ if st.query_params.get("mode") != mode:
 profile = PROFILES[mode]
 roster, stats = base_roster()
 st.markdown("Pilot crew planning and disruption recovery. A deterministic rule engine does every time "
-            "calculation and decides what is legal; the LangGraph agents only propose and rank options.")
+            "calculation and decides what is legal; LangGraph nodes build and rank recovery options in code, and no LLM picks a roster.")
 badges(["Fictional carrier ZZ · synthetic data", f"{stats['crews']} crews at DEL and BOM",
         f"Planning week {PLAN_START:%d} – {PLAN_START + timedelta(days=6):%d %b %Y}", profile.name])
 
@@ -132,7 +132,7 @@ with tabs[0]:
         else:
             dis = SCENARIOS[choice]
         go = st.button("Run recovery", type="primary", width="stretch")
-        st.caption("Runs: planner → FDTL guardrail → recovery agent → option guardrail → scorer → guardrail again "
+        st.caption("Runs: planner → FDTL guardrail → recovery node → option guardrail → scorer → guardrail again "
                    "→ publish (or escalate to a human).")
     with right:
         if go or st.session_state.get("last_key") != (mode, dis.key, dis.title):
@@ -255,9 +255,9 @@ with tabs[3]:
         st.markdown(
             "- **Constraint violation rate**: share of cases whose published roster still breaks a hard DGCA rule.\n"
             "- **Mean recovery latency**: wall-clock time from disruption to decision. ShiftSense is slower because it "
-            "re-validates the full 28-day roster for every option; the unguarded heuristic checks nothing.\n"
+            "re-validates the full 28-day roster for every option; the rule-of-thumb scheduler checks nothing.\n"
             "- **Reserve utilization**: reserves called out ÷ reserve standby slots that day.\n"
-            "- The **unguarded heuristic** is a rule-of-thumb scheduler (generic 13h limit, nothing DGCA-specific). "
+            "- The **rule-of-thumb scheduler** has no validator (generic 13h limit, nothing DGCA-specific). "
             "It is not an LLM. An **LLM-only** row is added when the script runs with `--llm` and an Anthropic key.")
         first = next(iter(data["results"].values()))
         with st.expander("All 20 cases"):
@@ -271,14 +271,14 @@ with tabs[4]:
     st.graphviz_chart("""
 digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#F3F4F6", color="#9CA3AF", fontname="Helvetica"];
   planner [label="Planner\\n(applies disruption)"]; guard [label="FDTL guardrail\\n(deterministic, rules/)", fillcolor="#DBEAFE"];
-  rec [label="Recovery agent\\n(5 options)"]; og [label="Option guardrail\\n(legality gate)", fillcolor="#DBEAFE"];
+  rec [label="Recovery node\\n(5 options)"]; og [label="Option guardrail\\n(legality gate)", fillcolor="#DBEAFE"];
   sc [label="Scorer\\n(fatigue · reserves · pax)"]; pub [label="Publish", fillcolor="#D1FAE5"]; esc [label="Escalate to OCC", fillcolor="#FEE2E2"];
   planner -> guard; guard -> pub [label="legal"]; guard -> rec [label="blocked"]; rec -> og -> sc; sc -> guard [label="re-check"];
   sc -> esc [label="no legal option"]; guard -> esc [label="rounds exhausted"]; }""")
     st.markdown(
         "- **The rulebook decides, not the model.** `rules/fdtl.py` does all time maths on timezone-aware datetimes and "
         "returns violations with CAR paragraph numbers. The guardrail node is the only place a roster can be approved.\n"
-        "- **Agents propose.** The recovery agent builds complete candidate rosters (absorb, reserve call-out, crew swap, "
+        "- **The recovery node proposes.** It builds complete candidate rosters (absorb, reserve call-out, crew swap, "
         "retime, cancel). Every candidate goes back through the validator; an illegal one can never win.\n"
         "- **Ranking is transparent.** Legal options are scored on a heuristic Circadian Load Index (fatigue), reserve "
         "buffer kept, and passenger impact. Weights live in `crew/recovery.py`.\n"

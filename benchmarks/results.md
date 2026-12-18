@@ -1,6 +1,6 @@
 | System | Constraint violation rate | Mean recovery latency | Reserve utilization | Escalated |
 |---|---:|---:|---:|---:|
-| Unguarded heuristic (no validator) | 65.0% | 1.3 ms | 11.2% | 0 |
+| Rule-of-thumb scheduler (no validator) | 65.0% | 1.3 ms | 11.2% | 0 |
 | ShiftSense (DGCA guardrail + LangGraph recovery) | 0.0% | 576.0 ms | 8.8% | 0 |
 
 _20 cases, case seed 2026, roster seeds [7, 11, 19, 23], Python 3.13.14, generated 2026-12-01T06:37:44+00:00._

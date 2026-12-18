@@ -11,8 +11,9 @@ When fog at Delhi pushes a crew past midnight, ShiftSense finds which DGCA rule 
 *34-second demo (MP4, silent with captions): fog at DEL → deterministic validation flags the 3rd night landing (para 6.1.4) → 5 options re-validated → reserve call-out → zero-violation roster.*
 
 - **Rules engine, not prompts.** `rules/fdtl.py` does every time calculation on timezone-aware datetimes. It encodes DGCA CAR Section 7 Series J Part III (Rev 1, 8 Jan 2024), and every violation cites its paragraph.
-- **LangGraph guardrail.** Agents propose; the guardrail node is the only place a roster can be approved, and only with zero hard violations.
-- **Measured.** 64 pytest tests, plus a reproducible 20-case benchmark against an unguarded scheduler.
+- **LangGraph guardrail.** A recovery node proposes options in code (no LLM picks a roster); the guardrail node is the only place a roster can be approved, and only with zero hard violations.
+- **Measured.** 64 pytest tests, plus a reproducible 20-case benchmark against a rule-of-thumb scheduler with no validator.
+- **Case study:** [one-page write-up](docs/CASE_STUDY.md) of the problem, rules, results and limits.
 
 ---
 
@@ -47,7 +48,7 @@ flowchart LR
     subgraph Graph["pipeline/graph.py (LangGraph)"]
         PL[planner] --> G{FDTL guardrail}
         G -- legal --> PUB[publish]
-        G -- blocked --> RA[recovery agent<br/>5 options]
+        G -- blocked --> RA[recovery node<br/>5 options]
         RA --> OG[option guardrail<br/>legality gate]
         OG --> SC[scorer<br/>fatigue · reserves · pax]
         SC -- re-check whole roster --> G
@@ -99,7 +100,7 @@ Source: DGCA Civil Aviation Requirement, Section 7 Series J Part III, *Flight Du
 
 ## Disruption recovery
 
-For every duty the guardrail blocks, the recovery agent builds complete candidate rosters:
+For every duty the guardrail blocks, the recovery node builds complete candidate rosters:
 
 | Option | What it does |
 |---|---|
@@ -134,13 +135,13 @@ Example trace (fog at DEL, Wed 16 Dec, arrivals held 120 min):
 
 | System | Constraint violation rate | Mean recovery latency | Reserve utilization | Escalated |
 |---|---:|---:|---:|---:|
-| Unguarded heuristic (no validator) | 65.0% | 1.3 ms | 11.2% | 0 |
+| Rule-of-thumb scheduler (no validator) | 65.0% | 1.3 ms | 11.2% | 0 |
 | ShiftSense (DGCA guardrail + LangGraph recovery) | **0.0%** | 576.0 ms | 8.8% | 0 |
 
 - **Constraint violation rate:** share of cases whose *published* roster still breaks a hard DGCA rule.
 - **Mean recovery latency:** wall-clock time from disruption to decision on a laptop; expect ±25% between runs. ShiftSense is slower because it re-validates the full 28-day roster for every option, while the heuristic checks nothing.
 - **Reserve utilization:** reserves called out ÷ reserve standby slots that day (2 per hub).
-- **The unguarded row is a rule-of-thumb scheduler, not an LLM.** It keeps the crew unless the duty passes a generic 13h FDP or 01:00, then calls a reserve. It misses DGCA-specific rules: the 00:00–06:00 window, the 2-landing night cap, and the standby FDP reduction.
+- **The comparison row is a rule-of-thumb scheduler, not an LLM.** It keeps the crew unless the duty passes a generic 13h FDP or 01:00, then calls a reserve. It misses DGCA-specific rules: the 00:00–06:00 window, the 2-landing night cap, and the standby FDP reduction.
 - **Adding an LLM-only row:** run `python -m benchmarks.run_eval --llm` with `ANTHROPIC_API_KEY` set. Claude picks each recovery from a JSON brief that includes the rules, and the validator grades it. That run costs API credit, so it isn't in the published table.
 
 Per-case details: [`benchmarks/results.md`](benchmarks/results.md) · raw output: [`benchmarks/results.json`](benchmarks/results.json).
